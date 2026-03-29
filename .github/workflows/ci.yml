@@ -1,0 +1,26 @@
+name: UserAgent CI
+
+on:
+  push:
+    branches: [ "kotline_agent" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Java
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Permission
+        run: chmod +x gradlew
+
+      - name: Build
+        run: ./gradlew build
