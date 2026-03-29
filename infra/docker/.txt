@@ -1,0 +1,1 @@
+Provides a complete Docker Compose environment that mirrors production-like setup on developer machines.
